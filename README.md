@@ -27,6 +27,7 @@ someone else's (mis)know-how valuable, worth reusing, adapting, and evolving.
 | ------------------------------------------ | ------------------------------------------------------------------------------------ |
 | [cli-designer](skills/cli-designer/)       | Design, validate and extend CLIs following the Command Line Interface Guidelines.    |
 | [markdown-editor](skills/markdown-editor/) | Write and edit a project's Markdown in its own markdownlint-cli2 style; check links. |
+| [reading-time](skills/reading-time/)       | Estimate reading time from research-based rates and write to a target length.        |
 
 ## Usage
 
