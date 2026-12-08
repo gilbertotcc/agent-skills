@@ -1,0 +1,36 @@
+name: Test reading-time
+
+on:
+  pull_request:
+    paths:
+    - 'skills/reading-time/**'
+    - 'tests/reading-time/**'
+    - '.github/workflows/test-reading-time.yml'
+  push:
+    branches:
+    - 'main'
+    paths:
+    - 'skills/reading-time/**'
+    - 'tests/reading-time/**'
+    - '.github/workflows/test-reading-time.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test reading-time script
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+    - name: Set up uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+    - name: Run tests
+      run: tests/reading-time/run.sh
