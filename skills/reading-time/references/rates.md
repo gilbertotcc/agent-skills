@@ -64,8 +64,8 @@ Inline code counts as prose.
 
 Front matter, HTML blocks and inline HTML (including comments; a `<br>`
 still separates words), link and image URLs, bare URLs in text, image alt
-text, autolinks and Markdown syntax. Images, figures
-and embedded media add no time.
+text, autolinks and Markdown syntax. Images, figures and embedded media add
+no time.
 
 ## Not modeled
 
