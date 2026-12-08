@@ -119,6 +119,14 @@ t "inline code counts as prose" 'has "$out" "prose: 4 words" && has "$out" "code
 printf 'text\n\n    indented one\n    indented two\n' >"$tmp/indent.md"
 run estimate -v "$tmp/indent.md"
 t "indented block counts as code" 'has "$out" "prose: 1 words" && has "$out" "code: 4 tokens"'
+printf 'one two three https://example.com/a/b/c and www.example.org/x/y four\n' >"$tmp/bare.md"
+run estimate -v "$tmp/bare.md"
+t "bare URLs are not counted" 'has "$out" "prose: 5 words"'
+run estimate -v --plain "$tmp/bare.md"
+t "bare URLs are not counted in --plain" 'has "$out" "prose: 5 words"'
+printf 'one<br>two<br/>three <b>four</b>five\n' >"$tmp/br.md"
+run estimate -v "$tmp/br.md"
+t "<br> separates words; other inline tags don't" 'has "$out" "prose: 4 words"'
 
 # Budgets
 run budget -m 10

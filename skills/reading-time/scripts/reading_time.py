@@ -48,6 +48,9 @@ WORD = regex.compile(r"[\p{L}\p{M}\p{N}]+(?:['’\-][\p{L}\p{M}\p{N}]+)*")
 CJK = regex.compile(r"[\p{Han}\p{Hiragana}\p{Katakana}]")
 TOKEN = regex.compile(r"[\p{L}\p{N}_]+")
 LANG_RE = regex.compile(r"^[a-z]{2,3}$")
+# Bare URLs (scheme:// or www.) in text: not counted, like link targets.
+URL = regex.compile(r"(?:\b[\p{L}][\p{L}\p{N}+.\-]*://|\bwww\.)\S+")
+BR = regex.compile(r"^<br\s*/?>$", regex.IGNORECASE)
 
 
 class UsageError(Exception):
@@ -71,7 +74,8 @@ class Counts:
 
 
 def words_in(text: str, cjk: bool) -> tuple[float, int]:
-    """Return (words, CJK characters) for a piece of text."""
+    """Return (words, CJK characters) for a piece of text, minus bare URLs."""
+    text = URL.sub(" ", text)
     if not cjk:
         return len(WORD.findall(text)), 0
     chars = len(CJK.findall(text))
@@ -113,11 +117,13 @@ def inline_text(children: list) -> str:
             in_autolink = True
         elif t.type == "link_close":
             in_autolink = False
-        elif t.type in ("softbreak", "hardbreak"):
+        elif t.type in ("softbreak", "hardbreak") or (
+            t.type == "html_inline" and BR.match(t.content)
+        ):
             parts.append(" ")
         elif t.type in ("text", "code_inline") and not in_autolink:
             parts.append(t.content)
-        # image, html_inline and everything else: skipped
+        # image, other html_inline and everything else: skipped
     return "".join(parts)
 
 
