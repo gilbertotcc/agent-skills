@@ -20,27 +20,17 @@ npx skills add gilbertotcc/agent-skills --skill reading-time
   script): it installs Python 3.10 or later and the script's dependencies
   on first use. See the [uv installation guide][uv-install].
 - Network access: only on the first run, for `uv` to download Python if
-  needed and the dependencies below from PyPI. Later runs work offline.
-
-The script's dependencies, including transitive ones, all allow commercial
-use without copyleft obligations:
-
-| Package           | License                    | Used for                        |
-| ----------------- | -------------------------- | ------------------------------- |
-| [markdown-it-py]  | MIT                        | Markdown parsing                |
-| [mdit-py-plugins] | MIT                        | Front matter detection          |
-| [mdurl]           | MIT                        | URL handling, by markdown-it-py |
-| [regex]           | Apache-2.0 AND CNRI-Python | Unicode-aware word segmentation |
+  needed and the script's dependencies from PyPI. Later runs work offline.
 
 ## Security & Privacy
 
 - Data leaving the machine: none from the skill. On first use, `uv`
-  downloads Python and the packages above from their public indexes; your
-  text is never sent anywhere.
+  downloads Python and the script's dependencies from their public
+  indexes; your text is never sent anywhere.
 - Credentials: none.
 - Local side effects: the agent runs the script with `uv run`, which reads
   the files or text it is given and writes nothing; `uv` caches Python and
-  the packages in its own cache folder. The agent writes or edits your
+  the dependencies in its own cache folder. The agent writes or edits your
   content only when you ask it to create or rewrite it.
 
 ## How it works
@@ -82,8 +72,6 @@ Tools:
 
 [Brysbaert, 2019]: https://doi.org/10.1016/j.jml.2019.104047
 [markdown-it-py]: https://github.com/executablebooks/markdown-it-py
-[mdit-py-plugins]: https://github.com/executablebooks/mdit-py-plugins
-[mdurl]: https://github.com/executablebooks/mdurl
 [regex]: https://github.com/mrabarnett/mrab-regex
 [speakwise]: https://speakwiseapp.com/blog/reading-speed-statistics
 [uv-install]: https://docs.astral.sh/uv/getting-started/installation/
